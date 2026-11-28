@@ -102,7 +102,7 @@ python app/demo.py
 
 ## 7. Evaluation Results
 
-ClaimSense-LLM is a QLoRA fine-tuned adapter for `meta-llama/Llama-3.1-8B-Instruct`. Evaluation used 100 synthetic test examples generated with seed 123. The `n` column shows the number of examples for each task.
+ClaimSense-LLM is a LoRA adapter for `meta-llama/Llama-3.1-8B-Instruct`, trained using the QLoRA method (4-bit base model). Evaluation used 100 synthetic test examples generated with seed 123. The `n` column shows the number of examples for each task.
 
 ### Task scores
 
