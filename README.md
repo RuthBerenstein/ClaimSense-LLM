@@ -116,7 +116,7 @@ Scores are reported on a 0–1 scale using the task-specific scoring rules in `s
 
 ### JSON parsing results
 
-| Task | Base: relaxed parsing¹ | ClaimSense: strict parsing² |
+| Task | Base: relaxed parsing¹ | ClaimSense: relaxed parsing² |
 |---|---:|---:|
 | Claim details extraction | 100.00% | 100.00% |
 | Coverage decision | 100.00% | 100.00% |
@@ -125,9 +125,10 @@ Scores are reported on a 0–1 scale using the task-specific scoring rules in `s
 **How these results were measured**
 
 1. **Base model:** the pretrained Llama model without the ClaimSense adapter. A temporary evaluation helper accepted a single JSON object enclosed in Markdown code fences, including outputs with commentary outside the fenced block. The original strict evaluation rejected these formatted responses, producing 0% valid JSON and zero scores for all three tasks. Those zeros reflect failure to meet the strict output format, not proof that the model could not answer the tasks.
-2. **ClaimSense-LoRA:** measured in the earlier evaluation using strict JSON parsing, after removing trailing end-of-sequence markers such as `</s>` from generated text. All 100 outputs parsed successfully.
+2. **ClaimSense-LoRA:** re-evaluated using the same relaxed JSON-parsing helper as the base model, after removing trailing end-of-sequence markers such as `</s>` from generated text. All 100 outputs parsed successfully. The completed rerun confirmed the earlier scores: extraction 0.987, coverage 1.000, and fraud 0.727.
 
-**Comparison limitation:** the two columns were measured with different parsing rules. The attempt to rerun ClaimSense with the relaxed helper was interrupted by a Colab GPU-session limit. Because its earlier outputs were already valid JSON, the helper is expected to leave them unchanged, but that expectation has not been confirmed by a completed rerun. These are measured results with a disclosed parsing difference, not a verified identical-protocol comparison.
+**Confirmed comparison:** both columns were measured using the same relaxed JSON-parsing helper, which accepts plain JSON or a single JSON object enclosed in Markdown code fences, including commentary outside the fenced block. The completed ClaimSense-LoRA rerun produced identical scores to its earlier strict-parsing evaluation, confirming the comparison under the same parsing rule.
+
 
 ### Training and test setup
 
