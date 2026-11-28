@@ -1,6 +1,6 @@
 """Generate a synthetic, privacy-safe insurance instruction dataset (JSONL).
 
-Usage: python src/generate_data.py --n 3000 --out data/train.jsonl --seed 42
+Usage: python src/generate_data.py --n 1000 --out data/train.jsonl --seed 42
 """
 import argparse
 import json
