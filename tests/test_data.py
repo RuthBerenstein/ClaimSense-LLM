@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).parent.parent / "src"))
-from generate_data import GENERATORS  # noqa: E402
+from generate_data import GENERATORS  
 
 
 def test_outputs_are_valid_json():
